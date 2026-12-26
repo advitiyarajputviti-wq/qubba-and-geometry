@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="obsidian">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QUBBA &amp; GEOMETRY — Islamic Architecture, Paradise Tombs &amp; Era Instruments</title>
+  <meta name="description" content="A monochromatic geometric archive exploring Islamic architecture from its origins, how restrictions sparked sacred geometry, mausoleums built as paradise on earth, dome typologies, and interactive historical instruments." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@300;400;500&family=Space+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Subtle infinite geometric Islamic girih background lattice -->
+  <div class="geo-bg" aria-hidden="true">
+    <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <pattern id="girihTile" width="96" height="96" patternUnits="userSpaceOnUse">
+          <path d="M48 0 L96 48 L48 96 L0 48 Z" fill="none" stroke="currentColor" stroke-width="0.6"/>
+          <rect x="14" y="14" width="68" height="68" fill="none" stroke="currentColor" stroke-width="0.5"/>
+          <path d="M48 12 L59 37 L84 48 L59 59 L48 84 L37 59 L12 48 L37 37 Z" fill="none" stroke="currentColor" stroke-width="0.5"/>
+          <circle cx="48" cy="48" r="10" fill="none" stroke="currentColor" stroke-width="0.4"/>
+        </pattern>
+      </defs>
+      <rect width="100%" height="100%" fill="url(#girihTile)" />
+    </svg>
+  </div>
+
+  <!-- Minimal Architectural Top Bar -->
+  <header class="site-header">
+    <a href="#rotunda" class="brand" aria-label="Qubba and Geometry Home">
+      <span class="brand-star" id="headerStar"></span>
+      <div class="brand-text">
+        <span class="brand-title">QUBBA &amp; GEOMETRY</span>
+        <span class="brand-sub">ARCHIVE OF SACRED FORM · 691–1653 CE</span>
+      </div>
+    </a>
+
+    <nav class="site-nav" aria-label="Primary Navigation">
+      <a href="#rotunda" class="nav-link active">01 · ARC</a>
+      <a href="#origins" class="nav-link">02 · ORIGINS</a>
+      <a href="#restrictions" class="nav-link">03 · CRAFT</a>
+      <a href="#paradise" class="nav-link">04 · PARADISE</a>
+      <a href="#domes" class="nav-link">05 · DOMES</a>
+    </nav>
+
+    <div class="header-controls">
+      <button id="audioQuickToggle" class="icon-btn" type="button" title="Mute / Unmute Instrument Audio" aria-label="Toggle Sound">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6">
+          <path d="M11 5L6 9H2v6h4l5 4V5z"/>
+          <path id="soundWave1" d="M15.5 8.5a5 5 0 0 1 0 7"/>
+          <path id="soundWave2" d="M19 5a10 10 0 0 1 0 14"/>
+        </svg>
+        <span class="btn-label" id="audioQuickLabel">SOUND ON</span>
+      </button>
+
+      <button id="themeToggle" class="icon-btn" type="button" title="Invert Obsidian / Vellum Drafting Theme" aria-label="Switch Theme">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6">
+          <circle cx="12" cy="12" r="9"/>
+          <path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/>
+        </svg>
+        <span class="btn-label" id="themeLabel">VELLUM</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================================================================
+         01 · SIGNATURE SEMICIRCLE FRONT DISPLAY (ROTUNDA)
+         ================================================================ -->
+    <section id="rotunda" class="rotunda-section" aria-label="Semicircle Architecture Explorer">
+      <div class="rotunda-heading">
+        <p class="eyebrow">INTERACTIVE 180° ASTROLABE FOLIO</p>
+        <h1 class="hero-title">From Stone Restriction<br />to <em>Paradise on Earth</em></h1>
+        <p class="hero-subtitle">Select any monument along the semicircular arc to reveal its builders, material trade origins, dome engineering, and listen to the instrument developed in its era.</p>
+      </div>
+
+      <!-- The Semicircle Front Display -->
+      <div class="semicircle-stage" id="semicircleStage">
+        <!-- SVG Protractor Arc, Degree Ticks, Spokes & Animated Indicator Needle -->
+        <svg class="arc-backdrop" id="arcBackdrop" viewBox="0 0 1100 590" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg>
+
+        <!-- Dynamic Radial Nodes Layer -->
+        <div class="arc-nodes-layer" id="arcNodesLayer" role="listbox" aria-label="Monuments arranged chronologically along a semicircle"></div>
+
+        <!-- Central Oculus Inside the Semicircle Hollow -->
+        <div class="oculus-center" id="oculusCenter">
+          <canvas id="oculusCanvas" width="320" height="320" aria-hidden="true"></canvas>
+          <div class="oculus-content" id="oculusContent">
+            <span class="oculus-kicker" id="oculusKicker">SELECT A NODE</span>
+            <h2 class="oculus-title" id="oculusTitle">XII MONUMENTS</h2>
+            <p class="oculus-meta" id="oculusMeta">691 CE — 1653 CE · JERUSALEM TO AGRA</p>
+            <p class="oculus-inst" id="oculusInst">CLICK ANY ARCH TO INSPECT &amp; LISTEN</p>
+            <div class="oculus-actions" id="oculusActions" hidden>
+              <button type="button" class="pill-btn" id="oculusPrevBtn" aria-label="Previous monument">← PREV</button>
+              <button type="button" class="pill-btn primary" id="oculusOpenBtn">OPEN FOLIO</button>
+              <button type="button" class="pill-btn" id="oculusPlayBtn">PLAY</button>
+              <button type="button" class="pill-btn" id="oculusNextBtn" aria-label="Next monument">NEXT →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Baseline Controls & Arc Filter -->
+      <div class="arc-controls-bar">
+        <div class="filter-group" role="tablist" aria-label="Filter monuments on semicircle">
+          <button class="filter-btn active" data-filter="all" type="button">ALL (12)</button>
+          <button class="filter-btn" data-filter="mausoleum" type="button">MAUSOLEUMS</button>
+          <button class="filter-btn" data-filter="double" type="button">DOUBLE DOMES</button>
+          <button class="filter-btn" data-filter="mughal" type="button">MUGHAL PARADISE</button>
+          <button class="filter-btn" data-filter="brick" type="button">BRICK &amp; STONE</button>
+        </div>
+
+        <button type="button" id="tourToggleBtn" class="tour-btn">
+          <span class="tour-dot"></span>
+          <span id="tourBtnLabel">AUTO-TOUR ARC</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         MONUMENT QUICK STRIP (for rapid mobile browsing & visual rhythm)
+         ================================================================ -->
+    <section class="index-strip" aria-label="Monument quick index">
+      <div class="index-strip-inner" id="indexStrip"></div>
+    </section>
+
+    <!-- ================================================================
+         02 · ORIGINS & HISTORICAL EVOLUTION
+         ================================================================ -->
+    <section id="origins" class="content-section">
+      <div class="section-header">
+        <span class="section-num">02</span>
+        <div>
+          <p class="eyebrow">CHRONOLOGY · 622–1658 CE</p>
+          <h2 class="section-title">Origins &amp; Architectural Evolution</h2>
+        </div>
+        <p class="section-intro">Born from the humble palm-trunk courtyard of Medina, Islamic architecture absorbed Byzantine domes, Persian iwans, and Indian stone carving—forging one unified language of geometry, shadow, and proportion across three continents.</p>
+      </div>
+
+      <div class="era-grid" id="eraGrid"></div>
+    </section>
+
+    <!-- ================================================================
+         03 · TURNING RESTRICTIONS INTO MASTERPIECES
+         ================================================================ -->
+    <section id="restrictions" class="content-section bordered-top">
+      <div class="section-header">
+        <span class="section-num">03</span>
+        <div>
+          <p class="eyebrow">CONSTRAINT AS GENIUS</p>
+          <h2 class="section-title">How Restrictions Created Beauty</h2>
+        </div>
+        <p class="section-intro">Rather than seeing theological modesty, aniconism, harsh desert heat, or scarce marble as limits, master builders turned every single constraint into a revolutionary structural and artistic breakthrough.</p>
+      </div>
+
+      <div class="restrictions-grid" id="restrictionsGrid"></div>
+    </section>
+
+    <!-- ================================================================
+         04 · PARADISE ON EARTH: MAUSOLEUMS & TOMBS
+         ================================================================ -->
+    <section id="paradise" class="content-section bordered-top">
+      <div class="section-header">
+        <span class="section-num">04</span>
+        <div>
+          <p class="eyebrow">FUNERARY COSMOLOGY</p>
+          <h2 class="section-title">Paradise on Earth for Beloved Ones</h2>
+        </div>
+        <p class="section-intro">From mothers grieving caliphs to emperors mourning empresses, Islamic mausoleums translate the Quranic vision of <em>Jannah</em>—gardens beneath which rivers flow—into stone, mirror water, and echoing celestial domes.</p>
+      </div>
+
+      <div class="paradise-lab">
+        <div class="paradise-plan-wrap">
+          <svg viewBox="0 0 420 420" class="paradise-svg" id="paradiseSvg" aria-label="Interactive Chahar Bagh and Hasht-Bihisht paradise tomb plan">
+            <!-- Outer garden wall -->
+            <rect x="20" y="20" width="380" height="380" fill="none" stroke="currentColor" stroke-width="1.8"/>
+            <rect x="28" y="28" width="364" height="364" fill="none" stroke="currentColor" stroke-width="0.6" stroke-dasharray="3 4"/>
+
+            <!-- Four-fold garden quadrants (Chahar Bagh) -->
+            <g class="plan-zone active" data-zone="garden">
+              <rect x="40" y="40" width="150" height="150" class="zone-rect"/>
+              <rect x="230" y="40" width="150" height="150" class="zone-rect"/>
+              <rect x="40" y="230" width="150" height="150" class="zone-rect"/>
+              <rect x="230" y="230" width="150" height="150" class="zone-rect"/>
+              <text x="115" y="118" text-anchor="middle" class="zone-label">QUADRANT I</text>
+              <text x="305" y="118" text-anchor="middle" class="zone-label">QUADRANT II</text>
+              <text x="115" y="308" text-anchor="middle" class="zone-label">QUADRANT III</text>
+              <text x="305" y="308" text-anchor="middle" class="zone-label">QUADRANT IV</text>
+            </g>
+
+            <!-- Four Rivers of Paradise (Water Channels) -->
+            <g class="plan-zone" data-zone="water">
+              <rect x="196" y="28" width="28" height="364" class="zone-water"/>
+              <rect x="28" y="196" width="364" height="28" class="zone-water"/>
+              <line x1="210" y1="28" x2="210" y2="392" stroke="currentColor" stroke-width="0.6" stroke-dasharray="6 4"/>
+              <line x1="28" y1="210" x2="392" y2="210" stroke="currentColor" stroke-width="0.6" stroke-dasharray="6 4"/>
+            </g>
+
+            <!-- Chamfered Hasht-Bihisht Tomb Footprint -->
+            <g class="plan-zone" data-zone="hasht">
+              <polygon points="154,132 266,132 288,154 288,266 266,288 154,288 132,266 132,154" class="zone-tomb"/>
+              <!-- Corner chambers (8 paradises) -->
+              <rect x="148" y="148" width="26" height="26" fill="none" stroke="currentColor" stroke-width="0.8"/>
+              <rect x="246" y="148" width="26" height="26" fill="none" stroke="currentColor" stroke-width="0.8"/>
+              <rect x="148" y="246" width="26" height="26" fill="none" stroke="currentColor" stroke-width="0.8"/>
+              <rect x="246" y="246" width="26" height="26" fill="none" stroke="currentColor" stroke-width="0.8"/>
+              <!-- 4 Cardinal Iwans -->
+              <rect x="188" y="132" width="44" height="22" fill="none" stroke="currentColor" stroke-width="0.9"/>
+              <rect x="188" y="266" width="44" height="22" fill="none" stroke="currentColor" stroke-width="0.9"/>
+              <rect x="132" y="188" width="22" height="44" fill="none" stroke="currentColor" stroke-width="0.9"/>
+              <rect x="266" y="188" width="22" height="44" fill="none" stroke="currentColor" stroke-width="0.9"/>
+            </g>
+
+            <!-- Celestial Dome Circle -->
+            <g class="plan-zone" data-zone="dome">
+              <circle cx="210" cy="210" r="38" class="zone-dome"/>
+              <circle cx="210" cy="210" r="24" fill="none" stroke="currentColor" stroke-width="0.7" stroke-dasharray="2 3"/>
+            </g>
+
+            <!-- Cenotaph / Hidden Crypt Center -->
+            <g class="plan-zone" data-zone="crypt">
+              <rect x="199" y="194" width="22" height="32" class="zone-cenotaph"/>
+              <circle cx="210" cy="210" r="2.6" fill="currentColor"/>
+            </g>
+
+            <!-- Entry Gate South -->
+            <g class="plan-zone" data-zone="gate">
+              <rect x="184" y="384" width="52" height="20" class="zone-gate"/>
+              <text x="210" y="397" text-anchor="middle" class="zone-label-sm">GATE</text>
+            </g>
+
+            <!-- North Axis Label -->
+            <text x="210" y="13" text-anchor="middle" class="axis-tag">N · CELESTIAL AXIS (QIBLA / RIVER)</text>
+          </svg>
+        </div>
+
+        <div class="paradise-info-panel">
+          <p class="eyebrow">CLICK ANY ELEMENT IN THE PLAN</p>
+          <div class="zone-tabs" id="zoneTabs">
+            <button class="zone-tab active" data-zone="garden" type="button">CHAHAR BAGH</button>
+            <button class="zone-tab" data-zone="water" type="button">FOUR RIVERS</button>
+            <button class="zone-tab" data-zone="hasht" type="button">HASHT-BIHISHT</button>
+            <button class="zone-tab" data-zone="dome" type="button">QUBBA DOME</button>
+            <button class="zone-tab" data-zone="crypt" type="button">CRYPT &amp; CENOTAPH</button>
+            <button class="zone-tab" data-zone="gate" type="button">THRESHOLD GATE</button>
+          </div>
+
+          <div class="zone-detail" id="zoneDetail"></div>
+
+          <div class="love-stories-mini">
+            <h4 class="mini-head">BUILT OUT OF DEVOTION</h4>
+            <ul class="devotion-list">
+              <li><strong>Hubshiya → al-Muntasir (862 CE):</strong> A grieving mother builds Islam’s first monumental octagonal tomb.</li>
+              <li><strong>Timur → Muhammad Sultan (1404 CE):</strong> Grief for a fallen 27-year-old grandson births Gur-e-Amir’s 64-ribbed dome.</li>
+              <li><strong>Süleyman → Hürrem Sultan (1558 CE):</strong> Eternal spring blooming in Iznik quartz tiles inside Sinan’s calm octagon.</li>
+              <li><strong>Bega Begum → Humayun (1572 CE):</strong> An empress pioneers India’s first great paradise garden-tomb.</li>
+              <li><strong>Nur Jahan → Her Parents (1628 CE):</strong> Gem-inlaid marble latticework beside the silent Yamuna river.</li>
+              <li><strong>Shah Jahan → Mumtaz Mahal (1653 CE):</strong> The Taj Mahal—marble poetry mirroring heaven for eternity.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         05 · INTERACTIVE DOME TYPOLOGY BLUEPRINT LAB
+         ================================================================ -->
+    <section id="domes" class="content-section bordered-top">
+      <div class="section-header">
+        <span class="section-num">05</span>
+        <div>
+          <p class="eyebrow">STRUCTURAL CROSS-SECTIONS</p>
+          <h2 class="section-title">Atlas of Islamic Dome Styles</h2>
+        </div>
+        <p class="section-intro">Inspect nine iconic dome engineering systems from 691 CE to 1653 CE. Toggle compass construction arcs, load-thrust vectors, and hollow double-shell cutaways to see how masonry defies gravity.</p>
+      </div>
+
+      <div class="dome-lab">
+        <div class="dome-selector" id="domeSelector" role="tablist" aria-label="Islamic Dome Typologies"></div>
+
+        <div class="dome-stage">
+          <div class="blueprint-frame">
+            <div class="blueprint-corner tl"></div>
+            <div class="blueprint-corner tr"></div>
+            <div class="blueprint-corner bl"></div>
+            <div class="blueprint-corner br"></div>
+
+            <div class="layer-toggles" role="group" aria-label="Blueprint layer visibility">
+              <button class="layer-btn active" data-layer="showGrid" type="button">GRID</button>
+              <button class="layer-btn active" data-layer="showCompass" type="button">COMPASS</button>
+              <button class="layer-btn active" data-layer="showThrust" type="button">THRUST</button>
+              <button class="layer-btn active" data-layer="showCutaway" type="button">CUTAWAY</button>
+            </div>
+
+            <div id="domeBlueprintView" class="dome-blueprint-view"></div>
+            <div class="blueprint-caption" id="blueprintCaption"></div>
+          </div>
+
+          <div class="dome-meta-card" id="domeMetaCard"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span class="footer-brand">QUBBA &amp; GEOMETRY</span>
+      <span class="footer-note">Monochromatic Architectural Folio · Historical data curated across Umayyad, Abbasid, Samanid, Ilkhanid, Tughlaq, Mamluk, Timurid, Ottoman &amp; Mughal archives · Audio synthesized in real time via Web Audio API.</span>
+    </div>
+  </footer>
+
+  <!-- ================================================================
+       FULL MONUMENT MONOGRAPH DRAWER / MODAL
+       Opens smoothly when clicking any node on the semicircle!
+       ================================================================ -->
+  <div class="monograph-backdrop" id="monographBackdrop" aria-hidden="true">
+    <aside class="monograph-drawer" id="monographDrawer" role="dialog" aria-modal="true" aria-labelledby="monoTitle">
+      <div class="mono-topbar">
+        <div class="mono-nav-pair">
+          <button type="button" class="mono-ctrl-btn" id="monoPrevBtn">← PREV</button>
+          <span class="mono-counter" id="monoCounter">01 / 12</span>
+          <button type="button" class="mono-ctrl-btn" id="monoNextBtn">NEXT →</button>
+        </div>
+        <span class="mono-top-era" id="monoTopEra">UMAYYAD CALIPHATE</span>
+        <button type="button" class="mono-close-btn" id="monoCloseBtn" aria-label="Close Monograph">CLOSE ✕</button>
+      </div>
+
+      <div class="mono-scroll" id="monoScroll">
+        <!-- Populated dynamically by app.js -->
+      </div>
+    </aside>
+  </div>
+
+  <!-- ================================================================
+       PERSISTENT BOTTOM INSTRUMENT AUDIO DOCK
+       ================================================================ -->
+  <div class="audio-dock" id="audioDock" aria-label="Era Instrument Music Player">
+    <div class="dock-left">
+      <button type="button" class="dock-play-btn" id="dockPlayBtn" aria-label="Play or Pause">
+        <span id="dockPlayIcon">▶</span>
+      </button>
+      <div class="dock-meta">
+        <div class="dock-track" id="dockTrack">No Monument Selected</div>
+        <div class="dock-sub" id="dockSub">Click any node along the semicircle arc to begin</div>
+      </div>
+    </div>
+
+    <div class="dock-center">
+      <canvas id="dockVisualizer" width="260" height="36" aria-hidden="true"></canvas>
+    </div>
+
+    <div class="dock-right">
+      <div class="style-toggle" role="group" aria-label="Musical style">
+        <button type="button" class="style-btn active" data-style="taqsim">TAQSIM</button>
+        <button type="button" class="style-btn" data-style="rhythmic">RHYTHMIC</button>
+      </div>
+      <input type="range" id="dockVolume" min="0" max="1" step="0.02" value="0.65" aria-label="Audio volume" class="dock-slider" />
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="blueprints.js"></script>
+  <script src="audio.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
