@@ -13,7 +13,12 @@
     domeLayers: { showGrid: true, showCompass: true, showThrust: true, showCutaway: true },
     tourTimer: null,
     tourActive: false,
-    drawerOpen: false
+    drawerOpen: false,
+    lightboxOpen: false,
+    lightboxImages: [],
+    lightboxIndex: 0,
+    lightboxTitle: '',
+    photoMonochrome: false
   };
 
   // Arc geometry constants matching SVG viewBox 1100 x 590
@@ -329,11 +334,37 @@
           ${isPlayingThis ? '❚❚' : '▶'}
         </button>
         <div class="mono-audio-meta">
-          <h4>${m.instrument.name} — ${m.instrument.subtitle}</h4>
+          <div class="mono-audio-head">
+            <h4>${m.instrument.name} — ${m.instrument.subtitle}</h4>
+            <span class="audio-source-badge" id="monoAudioBadge">${m.instrument.audioFile ? 'STUDIO INSTRUMENT' : 'SYNTH FALLBACK'}</span>
+          </div>
           <p class="mode-line">${m.instrument.mode.toUpperCase()} · ${m.instrument.eraDeveloped.toUpperCase()}</p>
           <p>${m.instrument.culturalNote} <br /><em style="opacity:0.75;">Tuning: ${m.instrument.tuning}</em></p>
         </div>
       </div>
+
+      ${Array.isArray(m.images) && m.images.length ? `
+      <!-- Real-Life Photographic Archive -->
+      <section class="mono-section-block mono-gallery-section">
+        <div class="mono-gallery-head">
+          <h3 class="mono-block-head" style="border-bottom:none; padding-bottom:0;">PHOTOGRAPHIC ARCHIVE · REAL-LIFE VIEWS (${m.images.length})</h3>
+          <button type="button" class="mono-ctrl-btn gallery-tone-btn" id="galleryToneToggle">${state.photoMonochrome ? 'FULL COLOR' : 'ARCHIVAL B&W'}</button>
+        </div>
+        <div class="mono-gallery-grid ${state.photoMonochrome ? 'is-mono' : ''}" id="monoGalleryGrid">
+          ${m.images.map((img, idx) => `
+            <button type="button" class="gallery-card" data-photo-idx="${idx}" aria-label="Inspect photo ${idx + 1}: ${img.caption}">
+              <div class="gallery-img-wrap">
+                <img src="${img.src}" alt="${m.name} — ${img.caption}" loading="lazy" />
+                <span class="gallery-view-tag">${img.view}</span>
+              </div>
+              <div class="gallery-meta">
+                <span class="gallery-caption">${img.caption}</span>
+              </div>
+            </button>
+          `).join('')}
+        </div>
+      </section>
+      ` : ''}
 
       <!-- Who Built It & Devotion Story -->
       <section class="mono-section-block">
@@ -413,11 +444,71 @@
       window.audioEngine.togglePlay(m);
     });
 
+    $('#galleryToneToggle')?.addEventListener('click', togglePhotoTone);
+    $$('.gallery-card', monoScroll).forEach(card => {
+      card.addEventListener('click', () => {
+        openLightbox(m, Number(card.dataset.photoIdx));
+      });
+    });
+
     $('#jumpToDomeBtn')?.addEventListener('click', () => {
       closeMonograph();
       selectDome(m.domeTypeId);
       document.getElementById('domes')?.scrollIntoView({ behavior: 'smooth' });
     });
+  }
+
+  function openLightbox(monument, photoIdx = 0) {
+    if (!monument?.images?.length) return;
+    state.lightboxOpen = true;
+    state.lightboxImages = monument.images;
+    state.lightboxIndex = Math.max(0, Math.min(photoIdx, monument.images.length - 1));
+    state.lightboxTitle = monument.name;
+    const lb = $('#photoLightbox');
+    lb.classList.add('is-open');
+    lb.setAttribute('aria-hidden', 'false');
+    renderLightbox();
+  }
+
+  function renderLightbox() {
+    const imgs = state.lightboxImages;
+    if (!imgs.length) return;
+    const img = imgs[state.lightboxIndex];
+    const lbImg = $('#lbImg');
+    $('#lbCounter').textContent = `${String(state.lightboxIndex + 1).padStart(2, '0')} / ${String(imgs.length).padStart(2, '0')}`;
+    $('#lbTitle').textContent = state.lightboxTitle.toUpperCase();
+    lbImg.src = img.src;
+    lbImg.alt = `${state.lightboxTitle} — ${img.caption}`;
+    lbImg.classList.toggle('is-mono', state.photoMonochrome);
+    $('#lbViewTag').textContent = img.view;
+    $('#lbCaption').textContent = img.caption;
+    $('#lbCredit').textContent = img.credit || '';
+    $('#lbColorToggle').textContent = state.photoMonochrome ? 'FULL COLOR' : 'ARCHIVAL B&W';
+  }
+
+  function stepLightbox(dir) {
+    if (!state.lightboxOpen || !state.lightboxImages.length) return;
+    const len = state.lightboxImages.length;
+    state.lightboxIndex = (state.lightboxIndex + dir + len) % len;
+    renderLightbox();
+  }
+
+  function closeLightbox() {
+    state.lightboxOpen = false;
+    const lb = $('#photoLightbox');
+    lb.classList.remove('is-open');
+    lb.setAttribute('aria-hidden', 'true');
+  }
+
+  function togglePhotoTone() {
+    state.photoMonochrome = !state.photoMonochrome;
+    const label = state.photoMonochrome ? 'FULL COLOR' : 'ARCHIVAL B&W';
+    $('#monoGalleryGrid')?.classList.toggle('is-mono', state.photoMonochrome);
+    $('#lbImg')?.classList.toggle('is-mono', state.photoMonochrome);
+    const gt = $('#galleryToneToggle');
+    if (gt) gt.textContent = label;
+    const lt = $('#lbColorToggle');
+    if (lt) lt.textContent = label;
   }
 
   function openMonograph() {
@@ -662,6 +753,14 @@
       const sameOpen = state.selectedIndex >= 0 && MONUMENTS[state.selectedIndex].id === m.id;
       if (sameOpen) monoPlay.textContent = engine.isPlaying ? '❚❚' : '▶';
     }
+    const monoBadge = $('#monoAudioBadge');
+    if (monoBadge && state.selectedIndex >= 0) {
+      const openM = MONUMENTS[state.selectedIndex];
+      const usingStudio = engine.audioMode === 'studio' && !!openM.instrument.audioFile && engine.currentMonument?.id === openM.id;
+      monoBadge.textContent = usingStudio || (openM.instrument.audioFile && engine.audioMode !== 'synth')
+        ? 'STUDIO INSTRUMENT'
+        : 'SYNTH FALLBACK';
+    }
 
     if (state.selectedIndex >= 0 && !oculusActions.hidden) {
       const active = MONUMENTS[state.selectedIndex];
@@ -778,9 +877,24 @@
       window.audioEngine.setVolume(parseFloat(e.target.value));
     });
 
+    // Lightbox controls
+    $('#lbCloseBtn')?.addEventListener('click', closeLightbox);
+    $('#lbPrevBtn')?.addEventListener('click', () => stepLightbox(-1));
+    $('#lbNextBtn')?.addEventListener('click', () => stepLightbox(1));
+    $('#lbColorToggle')?.addEventListener('click', togglePhotoTone);
+    $('#photoLightbox')?.addEventListener('click', (e) => {
+      if (e.target.id === 'photoLightbox') closeLightbox();
+    });
+
     // Keyboard shortcuts
     window.addEventListener('keydown', (e) => {
       if (e.target.tagName === 'INPUT') return;
+      if (state.lightboxOpen) {
+        if (e.key === 'Escape') closeLightbox();
+        else if (e.key === 'ArrowRight') stepLightbox(1);
+        else if (e.key === 'ArrowLeft') stepLightbox(-1);
+        return;
+      }
       if (e.key === 'Escape' && state.drawerOpen) closeMonograph();
       else if (e.key === 'ArrowRight' && (state.drawerOpen || state.selectedIndex >= 0)) stepMonument(1);
       else if (e.key === 'ArrowLeft' && (state.drawerOpen || state.selectedIndex >= 0)) stepMonument(-1);

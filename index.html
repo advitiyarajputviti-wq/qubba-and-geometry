@@ -306,7 +306,7 @@
   <footer class="site-footer">
     <div class="footer-inner">
       <span class="footer-brand">QUBBA &amp; GEOMETRY</span>
-      <span class="footer-note">Monochromatic Architectural Folio · Historical data curated across Umayyad, Abbasid, Samanid, Ilkhanid, Tughlaq, Mamluk, Timurid, Ottoman &amp; Mughal archives · Audio synthesized in real time via Web Audio API.</span>
+      <span class="footer-note">Monochromatic Architectural Folio · Historical data curated across Umayyad, Abbasid, Samanid, Ilkhanid, Tughlaq, Mamluk, Timurid, Ottoman &amp; Mughal archives · Archival photography from Wikimedia Commons &amp; period instrument audio.</span>
     </div>
   </footer>
 
@@ -330,6 +330,32 @@
         <!-- Populated dynamically by app.js -->
       </div>
     </aside>
+  </div>
+
+  <!-- ================================================================
+       ARCHIVAL PHOTOGRAPH LIGHTBOX VIEWER
+       ================================================================ -->
+  <div class="lightbox-backdrop" id="photoLightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Monument photograph viewer">
+    <div class="lightbox-shell">
+      <div class="lightbox-topbar">
+        <span class="lightbox-counter" id="lbCounter">01 / 04</span>
+        <span class="lightbox-title" id="lbTitle"></span>
+        <div class="lightbox-controls">
+          <button type="button" class="mono-ctrl-btn" id="lbColorToggle">ARCHIVAL B&amp;W</button>
+          <button type="button" class="mono-close-btn" id="lbCloseBtn" aria-label="Close photo">CLOSE ✕</button>
+        </div>
+      </div>
+      <div class="lightbox-stage">
+        <button type="button" class="lb-nav-btn lb-prev" id="lbPrevBtn" aria-label="Previous photo">←</button>
+        <img id="lbImg" src="" alt="" />
+        <button type="button" class="lb-nav-btn lb-next" id="lbNextBtn" aria-label="Next photo">→</button>
+      </div>
+      <div class="lightbox-footer">
+        <span class="lb-tag" id="lbViewTag">EXTERIOR</span>
+        <p class="lb-caption" id="lbCaption"></p>
+        <span class="lb-credit" id="lbCredit"></span>
+      </div>
+    </div>
   </div>
 
   <!-- ================================================================

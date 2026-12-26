@@ -21,6 +21,14 @@ class ArchitecturalAudioEngine {
     this.stepIndex = 0;
     this.activeDroneNodes = [];
     this.reverbCache = new Map();
+    this.bufferCache = new Map();
+    this.activeSource = null;
+    this.activeTrackGain = null;
+    this.fallbackAudioEl = null;
+    this.studioPercTimer = null;
+    this.studioPercStep = 0;
+    this.audioMode = 'synth'; // 'studio' | 'synth'
+    this.playToken = 0;
     this.onStateChange = null;
     this.onNoteEvent = null;
 
@@ -508,11 +516,122 @@ class ArchitecturalAudioEngine {
     if (!monument) return;
     this.ensureContext();
     this.stop();
+    const token = ++this.playToken;
     this.currentMonument = monument;
     this.isPlaying = true;
     this.stepIndex = 0;
 
+    const audioFile = monument.instrument && monument.instrument.audioFile;
+    if (audioFile) {
+      this.audioMode = 'studio';
+      this.playStudioTrack(monument, audioFile, token);
+      this.emitState();
+      return;
+    }
+
+    this.startProceduralSynth(monument);
+    this.emitState();
+  }
+
+  playHtmlAudioFallback(monument, audioFile, token, spec) {
+    try {
+      const el = new Audio(audioFile);
+      el.loop = true;
+      el.volume = this.isMuted ? 0 : this.volume;
+      this.fallbackAudioEl = el;
+      this.audioMode = 'studio';
+      const p = el.play();
+      if (p && typeof p.then === 'function') {
+        p.then(() => {
+          if (token !== this.playToken || !this.isPlaying) {
+            el.pause();
+            el.src = '';
+            return;
+          }
+          this.syncStudioPercussion();
+          this.emitState();
+        }).catch((err) => {
+          if (token !== this.playToken || !this.isPlaying) return;
+          if (err && err.name === 'NotAllowedError') {
+            // Autoplay blocked (not a missing file) — stay in studio mode and pause cleanly
+            this.isPlaying = false;
+            this.emitState();
+            return;
+          }
+          this.fallbackAudioEl = null;
+          this.startProceduralSynth(monument, spec);
+          this.emitState();
+        });
+      } else {
+        this.syncStudioPercussion();
+      }
+      return true;
+    } catch (_) {
+      this.fallbackAudioEl = null;
+      return false;
+    }
+  }
+
+  async playStudioTrack(monument, audioFile, token) {
     const spec = this.acoustics[monument.id] || { root: 146.83, reverb: 3.2, damp: 0.45, inst: 'oud', perc: null };
+    // When opened directly via file://, skip fetch() (blocked by CORS) so el.play() stays inside the user gesture!
+    if (typeof location !== 'undefined' && location.protocol === 'file:') {
+      if (!this.playHtmlAudioFallback(monument, audioFile, token, spec)) {
+        this.startProceduralSynth(monument, spec);
+        this.emitState();
+      }
+      return;
+    }
+
+    try {
+      let buffer = this.bufferCache.get(audioFile);
+      if (!buffer) {
+        const res = await fetch(audioFile);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const arrayBuf = await res.arrayBuffer();
+        buffer = await this.ctx.decodeAudioData(arrayBuf);
+        this.bufferCache.set(audioFile, buffer);
+      }
+      if (token !== this.playToken || !this.isPlaying) return;
+
+      this.setupReverbForMonument(monument.id);
+      const source = this.ctx.createBufferSource();
+      source.buffer = buffer;
+      source.loop = true;
+
+      const trackGain = this.ctx.createGain();
+      const now = this.ctx.currentTime;
+      trackGain.gain.setValueAtTime(0.0001, now);
+      trackGain.gain.linearRampToValueAtTime(0.95, now + 0.45);
+
+      source.connect(trackGain);
+      trackGain.connect(this.masterGain);
+      if (this.reverbNode) {
+        const wet = this.ctx.createGain();
+        wet.gain.value = 0.12;
+        trackGain.connect(wet);
+        wet.connect(this.reverbNode);
+      }
+
+      source.start(0);
+      this.activeSource = source;
+      this.activeTrackGain = trackGain;
+      this.audioMode = 'studio';
+      this.syncStudioPercussion();
+      this.emitState();
+      return;
+    } catch (_) {
+      if (token !== this.playToken || !this.isPlaying) return;
+      if (!this.playHtmlAudioFallback(monument, audioFile, token, spec)) {
+        this.startProceduralSynth(monument, spec);
+        this.emitState();
+      }
+    }
+  }
+
+  startProceduralSynth(monument, specOverride) {
+    this.audioMode = 'synth';
+    const spec = specOverride || this.acoustics[monument.id] || { root: 146.83, reverb: 3.2, damp: 0.45, inst: 'oud', perc: null };
     this.setupReverbForMonument(monument.id);
     this.startDrone(spec.root, spec.inst);
 
@@ -521,7 +640,7 @@ class ArchitecturalAudioEngine {
     const beatSec = 60 / (monument.instrument.tempo || 82);
 
     const scheduleNext = () => {
-      if (!this.isPlaying || this.currentMonument?.id !== monument.id) return;
+      if (!this.isPlaying || this.audioMode !== 'synth' || this.currentMonument?.id !== monument.id) return;
       const [deg, len, vel] = motif[this.stepIndex % motif.length];
       const cents = scale[deg % scale.length];
       const freq = this.centsToFreq(spec.root, cents);
@@ -549,7 +668,38 @@ class ArchitecturalAudioEngine {
     };
 
     scheduleNext();
-    this.emitState();
+  }
+
+  stopStudioPercussion() {
+    if (this.studioPercTimer) {
+      clearTimeout(this.studioPercTimer);
+      this.studioPercTimer = null;
+    }
+  }
+
+  syncStudioPercussion() {
+    this.stopStudioPercussion();
+    if (!this.isPlaying || this.audioMode !== 'studio' || this.phraseStyle !== 'rhythmic' || !this.currentMonument) {
+      return;
+    }
+    const monument = this.currentMonument;
+    const spec = this.acoustics[monument.id] || { perc: 'daf_soft' };
+    const percType = spec.perc || 'daf_soft';
+    const beatMs = (60 / (monument.instrument.tempo || 82)) * 1000;
+    this.studioPercStep = 0;
+
+    const tick = () => {
+      if (!this.isPlaying || this.audioMode !== 'studio' || this.phraseStyle !== 'rhythmic' || this.currentMonument?.id !== monument.id) {
+        return;
+      }
+      const step = this.studioPercStep % 4;
+      const isAccent = step === 0 || step === 3;
+      this.playPercussion(percType, isAccent);
+      this.studioPercStep++;
+      this.studioPercTimer = setTimeout(tick, beatMs);
+    };
+
+    tick();
   }
 
   togglePlay(monument) {
@@ -562,6 +712,7 @@ class ArchitecturalAudioEngine {
 
   setPhraseStyle(style) {
     this.phraseStyle = style;
+    this.syncStudioPercussion();
     this.emitState();
   }
 
@@ -570,6 +721,9 @@ class ArchitecturalAudioEngine {
     if (this.masterGain && !this.isMuted) {
       this.masterGain.gain.setTargetAtTime(this.volume, this.ctx.currentTime, 0.05);
     }
+    if (this.fallbackAudioEl && !this.isMuted) {
+      this.fallbackAudioEl.volume = this.volume;
+    }
   }
 
   toggleMute() {
@@ -577,15 +731,48 @@ class ArchitecturalAudioEngine {
     if (this.masterGain) {
       this.masterGain.gain.setTargetAtTime(this.isMuted ? 0 : this.volume, this.ctx.currentTime, 0.05);
     }
+    if (this.fallbackAudioEl) {
+      this.fallbackAudioEl.volume = this.isMuted ? 0 : this.volume;
+    }
     this.emitState();
   }
 
   stop() {
     this.isPlaying = false;
+    this.playToken++;
     if (this.schedulerTimer) {
       clearTimeout(this.schedulerTimer);
       this.schedulerTimer = null;
     }
+    this.stopStudioPercussion();
+
+    if (this.activeSource) {
+      const src = this.activeSource;
+      const gain = this.activeTrackGain;
+      this.activeSource = null;
+      this.activeTrackGain = null;
+      try {
+        const now = this.ctx.currentTime;
+        if (gain) {
+          gain.gain.cancelScheduledValues(now);
+          gain.gain.setTargetAtTime(0.0001, now, 0.08);
+        }
+        setTimeout(() => {
+          try { src.stop(); src.disconnect(); } catch (_) {}
+          try { gain && gain.disconnect(); } catch (_) {}
+        }, 380);
+      } catch (_) {}
+    }
+
+    if (this.fallbackAudioEl) {
+      try {
+        this.fallbackAudioEl.pause();
+        this.fallbackAudioEl.currentTime = 0;
+        this.fallbackAudioEl.src = '';
+      } catch (_) {}
+      this.fallbackAudioEl = null;
+    }
+
     if (this.ctx) this.stopDrone();
     this.emitState();
   }
@@ -594,6 +781,21 @@ class ArchitecturalAudioEngine {
     if (!this.analyser) return null;
     const arr = new Uint8Array(this.analyser.frequencyBinCount);
     this.analyser.getByteFrequencyData(arr);
+
+    // If playing through HTML5 <audio> fallback (file:// CORS), animate gentle musical spectrum
+    if (this.isPlaying && this.fallbackAudioEl && !this.fallbackAudioEl.paused && !this.isMuted) {
+      let peak = 0;
+      for (let i = 0; i < arr.length; i++) if (arr[i] > peak) peak = arr[i];
+      if (peak < 8) {
+        const t = performance.now() * 0.0022;
+        const lvl = Math.max(0.25, this.volume);
+        for (let i = 0; i < arr.length; i++) {
+          const shape = Math.max(0.08, 1 - i / (arr.length * 0.85));
+          const wave = 0.55 + 0.35 * Math.sin(t + i * 0.28) + 0.2 * Math.sin(t * 2.1 - i * 0.17);
+          arr[i] = Math.min(255, Math.floor(shape * wave * 165 * lvl));
+        }
+      }
+    }
     return arr;
   }
 
@@ -603,6 +805,7 @@ class ArchitecturalAudioEngine {
         isPlaying: this.isPlaying,
         isMuted: this.isMuted,
         phraseStyle: this.phraseStyle,
+        audioMode: this.audioMode,
         monument: this.currentMonument
       });
     }

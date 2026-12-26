@@ -44,8 +44,15 @@ const MONUMENTS = [
       tempo: 88,
       culturalNote: 'Refined in the Umayyad courts of Damascus and early Islamic centers, the wooden pear-shaped Oud became the "King of Instruments." Music theorists like al-Kindi later mapped its four strings to cosmic proportions mirroring architectural ratios.',
       tuning: 'C – F – A – D – G – C (Microtonal neutral 3rd & 7th)',
-      trackTitle: 'Taqsim over Stone — Maqam Rast'
-    }
+      trackTitle: 'Taqsim over Stone — Maqam Rast',
+      audioFile: 'assets/audio/dome-of-the-rock.mp3'
+    },
+    images: [
+      { src: 'assets/images/dome-of-the-rock/01.jpg', view: 'EXTERIOR', caption: 'Octagonal Dome of the Rock exterior with golden dome and blue tiles', credit: 'Middle East Minorities · CC BY 4.0' },
+      { src: 'assets/images/dome-of-the-rock/02.jpg', view: 'DOME', caption: 'Golden dome drum, geometric tilework, and Arabic calligraphy band', credit: 'Godot13 · CC BY-SA 4.0' },
+      { src: 'assets/images/dome-of-the-rock/03.jpg', view: 'INTERIOR', caption: 'Interior marble columns, gilded arcade arches, mosaics, and inner dome', credit: 'Virtutepetens · CC BY-SA 4.0' },
+      { src: 'assets/images/dome-of-the-rock/04.jpg', view: 'EXTERIOR', caption: 'Wide esplanade courtyard view across stone terrace toward Dome of the Rock', credit: 'Wikimedia Commons · CC0' }
+    ]
   },
   {
     id: 'qubbat-al-sulaibiya',
@@ -85,8 +92,14 @@ const MONUMENTS = [
       tempo: 66,
       culturalNote: 'Carved from river cane with seven holes, the Ney’s breathy sorrow made it the timeless voice of longing, elegy, and remembrance—associated with separation from the reed bed (humanity’s longing for Paradise).',
       tuning: 'Natural modal scale with lowered 4th (diminished inflection)',
-      trackTitle: 'Lament of the Reed — Maqam Saba'
-    }
+      trackTitle: 'Lament of the Reed — Maqam Saba',
+      audioFile: 'assets/audio/qubbat-al-sulaibiya.mp3'
+    },
+    images: [
+      { src: 'assets/images/qubbat-al-sulaibiya/01.jpg', view: 'EXTERIOR', caption: 'Brick octagonal exterior and pointed arches of Qubbat al-Sulaibiya in Samarra', credit: 'Dr. Marilyn Jenkins-Madina · Public domain' },
+      { src: 'assets/images/qubbat-al-sulaibiya/02.jpg', view: 'EXTERIOR', caption: 'Distant wide exterior view of Qubbat al-Sulaibiya mausoleum on desert plain', credit: 'Dr. Marilyn Jenkins-Madina · Public domain' },
+      { src: 'assets/images/qubbat-al-sulaibiya/03.jpg', view: 'INTERIOR', caption: 'View looking outward through pointed brick archway from the ambulatory', credit: 'Dr. Marilyn Jenkins-Madina · Public domain' }
+    ]
   },
   {
     id: 'samanid-mausoleum',
@@ -126,8 +139,15 @@ const MONUMENTS = [
       tempo: 80,
       culturalNote: 'In Samanid Bukhara—home to Persian poets like Rudaki—the long-necked Tanbur and early Barbat accompanied contemplative recitations, weaving hypnotic rhythmic drones akin to woven brick geometry.',
       tuning: 'Modal fifth drone with neutral 2nd degree',
-      trackTitle: 'Woven Clay & Light — Maqam Bayati'
-    }
+      trackTitle: 'Woven Clay & Light — Maqam Bayati',
+      audioFile: 'assets/audio/samanid-mausoleum.mp3'
+    },
+    images: [
+      { src: 'assets/images/samanid-mausoleum/01.jpg', view: 'EXTERIOR', caption: 'Full cube exterior of Samanid Mausoleum showing central dome and brick facade', credit: 'Jean Housen · CC BY-SA 4.0' },
+      { src: 'assets/images/samanid-mausoleum/02.jpg', view: 'DETAIL', caption: 'Close-up of woven hazarbaf terracotta brickwork and blind arch arcade', credit: 'Ziegler175 · CC BY-SA 4.0' },
+      { src: 'assets/images/samanid-mausoleum/03.jpg', view: 'DOME', caption: 'Upper gallery arcade, corner cupola, and central dome exterior detail', credit: 'Umid1108 · CC BY-SA 4.0' },
+      { src: 'assets/images/samanid-mausoleum/04.jpg', view: 'INTERIOR', caption: 'Interior view of octagonal squinch zone supporting the brick dome', credit: 'Faqscl · CC BY-SA 3.0' }
+    ]
   },
   {
     id: 'dome-of-soltaniyeh',
@@ -167,8 +187,15 @@ const MONUMENTS = [
       tempo: 94,
       culturalNote: 'Plucked with shimmering horn plectra, the Qanun’s cascading microtonal arpeggios evoke cascading light inside Soltaniyeh’s vast echoing octagonal chamber—its acoustic reverb lasts nearly eight seconds.',
       tuning: 'Augmented 2nd modal intervals (D – Eb – F# – G – A – Bb – C)',
-      trackTitle: 'Eight Minarets Resonance — Hijaz'
-    }
+      trackTitle: 'Eight Minarets Resonance — Hijaz',
+      audioFile: 'assets/audio/dome-of-soltaniyeh.mp3'
+    },
+    images: [
+      { src: 'assets/images/dome-of-soltaniyeh/01.jpg', view: 'EXTERIOR', caption: 'Full exterior of Mausoleum of Öljaitü with turquoise dome and minarets', credit: 'Ninara · CC BY 2.0' },
+      { src: 'assets/images/dome-of-soltaniyeh/02.jpg', view: 'EXTERIOR', caption: 'Upper exterior gallery pointed brick arches and decorated vaulted ceilings', credit: 'Andrehmarouti · CC BY-SA 4.0' },
+      { src: 'assets/images/dome-of-soltaniyeh/03.jpg', view: 'INTERIOR', caption: 'Interior star-polygon geometric vault and calligraphic stucco medallion', credit: 'Kaveh1359 · CC BY-SA 4.0' },
+      { src: 'assets/images/dome-of-soltaniyeh/04.jpg', view: 'DETAIL', caption: 'Glazed cobalt and turquoise geometric tilework with raised Kufic inscription', credit: 'Andrehmarouti · CC BY-SA 4.0' }
+    ]
   },
   {
     id: 'shah-rukn-e-alam',
@@ -208,8 +235,15 @@ const MONUMENTS = [
       tempo: 84,
       culturalNote: 'Deep, resonant, and slightly haunting, the skin-faced Rabab traveled down the Indus valley with Sufi saints and caravan builders—accompanying devotional poetry sung in the cool brick courtyards of Multan.',
       tuning: 'Deep sympathetic drone strings tuned to fundamental + 5th',
-      trackTitle: 'Indus Sanctuary — Bhairav Mode'
-    }
+      trackTitle: 'Indus Sanctuary — Bhairav Mode',
+      audioFile: 'assets/audio/shah-rukn-e-alam.mp3'
+    },
+    images: [
+      { src: 'assets/images/shah-rukn-e-alam/01.jpg', view: 'EXTERIOR', caption: 'Three-tier battered brick octagon and corner turrets of the mausoleum', credit: 'Muhammad Faizullah Khan · CC BY-SA 3.0' },
+      { src: 'assets/images/shah-rukn-e-alam/02.jpg', view: 'DETAIL', caption: 'Glazed blue-and-white tilework bands and carved shisham timber facade detail', credit: 'Crazydirectioner1234 · CC BY-SA 4.0' },
+      { src: 'assets/images/shah-rukn-e-alam/03.jpg', view: 'DOME', caption: 'Upper octagonal drum, brick merlon crenellations, and whitewashed dome closeup', credit: 'Ahmad4992 · CC BY-SA 3.0' },
+      { src: 'assets/images/shah-rukn-e-alam/04.jpg', view: 'EXTERIOR', caption: 'Wide courtyard view of Shah Rukn-e-Alam mausoleum and adjacent mosque', credit: 'Muhammad Faizullah Khan · CC BY-SA 3.0' }
+    ]
   },
   {
     id: 'sultan-hassan',
@@ -250,8 +284,15 @@ const MONUMENTS = [
       tempo: 96,
       culturalNote: 'Paired with the deep resonant pulse of the Daf (ringed frame drum), Mamluk chamber musicians balanced geometric rhythmic cycles (<em>iqa’at</em>)—much like stone mason guilds balanced ablaq alternating light and dark courses.',
       tuning: 'Minor-tinged expressive scale with dramatic 7th resolution',
-      trackTitle: 'Muqattam Echoes — Maqam Nahawand'
-    }
+      trackTitle: 'Muqattam Echoes — Maqam Nahawand',
+      audioFile: 'assets/audio/sultan-hassan.mp3'
+    },
+    images: [
+      { src: 'assets/images/sultan-hassan/01.jpg', view: 'EXTERIOR', caption: 'Monumental Mamluk stone facade, minaret, and mausoleum dome in Cairo', credit: 'Güldem Üstün · CC BY 2.0' },
+      { src: 'assets/images/sultan-hassan/02.jpg', view: 'DETAIL', caption: 'Towering carved stone muqarnas hood over the main entrance portal', credit: 'Ovedc · CC BY-SA 4.0' },
+      { src: 'assets/images/sultan-hassan/03.jpg', view: 'INTERIOR', caption: 'Sunlit central sahn courtyard with ablution pavilion and surrounding iwans', credit: 'Ovedc · CC BY-SA 4.0' },
+      { src: 'assets/images/sultan-hassan/04.jpg', view: 'INTERIOR', caption: 'Polychrome marble dado, wooden pendentives, and mihrab in the mausoleum chamber', credit: 'Ovedc · CC BY-SA 4.0' }
+    ]
   },
   {
     id: 'gur-e-amir',
@@ -292,8 +333,15 @@ const MONUMENTS = [
       tempo: 78,
       culturalNote: 'Played with the bare index fingernail rather than a plectrum, the intimate Setar flourished in the quiet gardens and astronomical observatories of Timurid Samarkand—favored for contemplation and elegiac poetry.',
       tuning: 'C – G – C – F (intimate crystalline overtone shimmer)',
-      trackTitle: 'Sixty-Four Ribs — Setar Taqsim'
-    }
+      trackTitle: 'Sixty-Four Ribs — Setar Taqsim',
+      audioFile: 'assets/audio/gur-e-amir.mp3'
+    },
+    images: [
+      { src: 'assets/images/gur-e-amir/01.jpg', view: 'EXTERIOR', caption: 'Ribbed turquoise dome, inscribed drum, and flanking minaret of Gur-e-Amir', credit: 'Bgag · CC0' },
+      { src: 'assets/images/gur-e-amir/02.jpg', view: 'DOME', caption: 'Close-up of the 64-ribbed turquoise dome and Kufic tilework drum', credit: 'Екатерина Борисова · CC BY-SA 4.0' },
+      { src: 'assets/images/gur-e-amir/03.jpg', view: 'INTERIOR', caption: 'Gilded papier-mâché muqarnas and arabesque vault inside the dome ceiling', credit: 'Arina Pan · CC BY-SA 4.0' },
+      { src: 'assets/images/gur-e-amir/04.jpg', view: 'INTERIOR', caption: 'Dark green nephrite jade cenotaph of Timur inside the burial chamber', credit: 'Faqscl · CC BY-SA 3.0' }
+    ]
   },
   {
     id: 'sultan-qaitbay',
@@ -334,8 +382,15 @@ const MONUMENTS = [
       tempo: 102,
       culturalNote: 'The crisp shimmer of the Riqq (brass cymbals inlaid into wooden frame) mirrors the crisp geometric shadows carved into Qaitbay’s stone dome, driving ornate interlocking rhythms beneath the melodic arcs of the Oud.',
       tuning: 'Contemplative neutral 3rd axis (E half-flat center)',
-      trackTitle: 'Starlight in Limestone — Maqam Segah'
-    }
+      trackTitle: 'Starlight in Limestone — Maqam Segah',
+      audioFile: 'assets/audio/sultan-qaitbay.mp3'
+    },
+    images: [
+      { src: 'assets/images/sultan-qaitbay/01.jpg', view: 'EXTERIOR', caption: 'Exterior view with carved stone dome, minaret, and corner sabil-kuttab', credit: 'Omar A Ragab · CC BY-SA 4.0' },
+      { src: 'assets/images/sultan-qaitbay/02.jpg', view: 'DOME', caption: 'Close-up of interlocking carved geometric star and floral arabesque dome', credit: 'Robert Prazeres · CC BY-SA 3.0' },
+      { src: 'assets/images/sultan-qaitbay/03.jpg', view: 'DETAIL', caption: 'Ablaq striped masonry facade, entrance portal, and corner sabil-kuttab loggia', credit: 'Casual Builder · CC BY-SA 3.0' },
+      { src: 'assets/images/sultan-qaitbay/04.jpg', view: 'INTERIOR', caption: 'Qibla sanctuary featuring inlaid marble mihrab and carved wooden minbar', credit: 'R Prazeres · CC BY-SA 4.0' }
+    ]
   },
   {
     id: 'turbe-hurrem-sultan',
@@ -377,8 +432,15 @@ const MONUMENTS = [
       tempo: 72,
       culturalNote: 'Mimar Sinan designed domes and embedded hollow clay acoustic jars inside the walls to soften echoes for Quran recitation and Sufi music. The gentle pulse of Kudüm kettledrums under the Turkish Ney evokes serene Ottoman garden reflection.',
       tuning: 'A4 = 440Hz adapted classical Turkish Makam Hijaz intervals',
-      trackTitle: 'Eternal Spring Garden — Makam Hijaz'
-    }
+      trackTitle: 'Eternal Spring Garden — Makam Hijaz',
+      audioFile: 'assets/audio/turbe-hurrem-sultan.mp3'
+    },
+    images: [
+      { src: 'assets/images/turbe-hurrem-sultan/01.jpg', view: 'EXTERIOR', caption: 'Octagonal marble exterior of Hürrem Sultan’s mausoleum framed by cypress trees', credit: 'Aziz Akbiyik · CC BY-SA 3.0' },
+      { src: 'assets/images/turbe-hurrem-sultan/02.jpg', view: 'DOME', caption: 'Columned entrance portico and lead-covered dome of Hürrem Sultan’s türbe', credit: 'Mostafameraji · CC BY 4.0' },
+      { src: 'assets/images/turbe-hurrem-sultan/03.jpg', view: 'DETAIL', caption: 'Underglaze Iznik floral and rosette tile panels inside Hürrem Sultan’s türbe', credit: 'Dosseman · CC BY-SA 4.0' },
+      { src: 'assets/images/turbe-hurrem-sultan/04.jpg', view: 'INTERIOR', caption: 'Brocade-draped cenotaphs framed by Iznik tile niches inside Hürrem Sultan’s tomb', credit: 'Interfase · CC BY-SA 4.0' }
+    ]
   },
   {
     id: 'humayuns-tomb',
@@ -419,8 +481,15 @@ const MONUMENTS = [
       tempo: 86,
       culturalNote: 'Bridging Herat and Delhi—just like the architects Mirak Mirza Ghiyas and Sayyid Muhammad—the rich, woody Rabab laid the direct foundation for the later Indian Sarod and flourished in early Mughal garden gatherings.',
       tuning: 'Lydian-bright evening mode (Lydian sharp 4th serenity)',
-      trackTitle: 'Four Rivers at Dusk — Yaman Mode'
-    }
+      trackTitle: 'Four Rivers at Dusk — Yaman Mode',
+      audioFile: 'assets/audio/humayuns-tomb.mp3'
+    },
+    images: [
+      { src: 'assets/images/humayuns-tomb/01.jpg', view: 'GARDEN', caption: 'Chahar Bagh garden reflection pool framing Humayun’s Tomb in New Delhi', credit: 'UPAL KUMAR BHATTACHARYA · CC BY-SA 4.0' },
+      { src: 'assets/images/humayuns-tomb/02.jpg', view: 'EXTERIOR', caption: 'Red sandstone and white marble pishtaq facade of Humayun’s Tomb', credit: 'Rahultalreja11 · CC BY-SA 3.0' },
+      { src: 'assets/images/humayuns-tomb/03.jpg', view: 'DOME', caption: 'White marble double dome flanked by sandstone-pillared rooftop chhatris', credit: 'posk · CC BY 2.0' },
+      { src: 'assets/images/humayuns-tomb/04.jpg', view: 'INTERIOR', caption: 'Octagonal marble cenotaph and carved jali lattice screens inside Humayun’s Tomb', credit: 'Yadoo mehta · CC BY-SA 4.0' }
+    ]
   },
   {
     id: 'itimad-ud-daulah',
@@ -462,8 +531,15 @@ const MONUMENTS = [
       tempo: 68,
       culturalNote: 'Known for sounding astonishingly close to the human voice, bowed spike fiddles like the Kamancheh and early Sarangi accompanied intimate royal poetry inside delicate marble pavilions glowing through pierced <em>jali</em> stone screens.',
       tuning: 'Microtonal sustained bowing with shimmering sympathetic shimmer',
-      trackTitle: 'Marble Latticework — Bowed Elegy'
-    }
+      trackTitle: 'Marble Latticework — Bowed Elegy',
+      audioFile: 'assets/audio/itimad-ud-daulah.mp3'
+    },
+    images: [
+      { src: 'assets/images/itimad-ud-daulah/01.jpg', view: 'EXTERIOR', caption: 'Yamuna riverfront sandstone terrace and white marble mausoleum of I’timad-ud-Daulah', credit: 'A.Savin · FAL' },
+      { src: 'assets/images/itimad-ud-daulah/02.jpg', view: 'DOME', caption: 'Central curved bangla canopy pavilion and corner octagonal chhatri towers', credit: 'LBM1948 · CC BY-SA 4.0' },
+      { src: 'assets/images/itimad-ud-daulah/03.jpg', view: 'DETAIL', caption: 'Pietra dura semi-precious stone floral and geometric marble inlay detail', credit: 'David Castor · Public domain' },
+      { src: 'assets/images/itimad-ud-daulah/04.jpg', view: 'INTERIOR', caption: 'Yellow porphyry cenotaphs framed by marble jali screens in tomb chamber', credit: 'Daniel Villafruela · CC BY-SA 3.0' }
+    ]
   },
   {
     id: 'taj-mahal',
@@ -514,8 +590,15 @@ const MONUMENTS = [
       tempo: 76,
       culturalNote: 'Descending from Amir Khusrau’s Indo-Persian experiments and flourishing in the court of Shah Jahan, the resonant sympathetic strings of the Sitar echo the 28-second acoustic chamber beneath the Taj Mahal’s inner marble vault.',
       tuning: 'Deep meditative evening ragas with gliding <em>meend</em> microtones',
-      trackTitle: 'Al-Kawthar Mirror — Evening Raga'
-    }
+      trackTitle: 'Al-Kawthar Mirror — Evening Raga',
+      audioFile: 'assets/audio/taj-mahal.mp3'
+    },
+    images: [
+      { src: 'assets/images/taj-mahal/01.jpg', view: 'GARDEN', caption: 'Classic symmetrical Chahar Bagh reflection pool view of the Taj Mahal', credit: 'Jakub Hałun · CC BY-SA 4.0' },
+      { src: 'assets/images/taj-mahal/02.jpg', view: 'DOME', caption: 'Makrana marble lotus onion dome, chhatris, and flanking corner minarets', credit: 'Jakub Hałun · CC BY-SA 4.0' },
+      { src: 'assets/images/taj-mahal/03.jpg', view: 'DETAIL', caption: 'Pietra dura floral arabesques and black jasper Quranic calligraphy arch framing', credit: 'Yann · CC BY-SA 4.0' },
+      { src: 'assets/images/taj-mahal/04.jpg', view: 'EXTERIOR', caption: 'Taj Mahal reflected in the Yamuna River at soft morning light', credit: 'Antrix3 · CC BY-SA 4.0' }
+    ]
   }
 ];
 
